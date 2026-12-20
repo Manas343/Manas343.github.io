@@ -164,19 +164,12 @@
         <!-- NEW FEATURED PROJECT: EEG Dementia Study -->
         <div class="project-box">
             <div class="project-header">
-                <h2>Independent Study:EEG Patterns in Alzheimer &amp; Dementia Patients</h2>
+                <h2>Independent Study: EEG Patterns in Dementia Patients</h2>
                 <span class="year-tag">2026</span>
-            </div>
-            <div class="tags">
-                <span class="tag">Computational Neuroscience</span>
-                <span class="tag">Python</span>
-                <span class="tag">MNE-Python</span>
-                <span class="tag">SciPy</span>
-                <span class="tag">OpenNeuro ds004504</span>
             </div>
 
             <p>
-               Using a public dataset of 87 participants, including Alzheimer’s Disease (AD), Frontotemporal Dementia (FTD), and healthy controls, I built a Python workflow to see how rest brainwaves slow down in dementia and their links to standard memory test(MMSE) scores.
+               Using a public dataset of 87 participants, including Alzheimer’s Disease (AD), Frontotemporal Dementia (FTD), and healthy controls, I built a Python program to see how rest brainwaves slow down in dementia and alzheimer's and their links to standard memory test(MMSE) scores.
             </p>
 
             <div class="stats-strip">
@@ -204,9 +197,9 @@
 
             <h3>Key Takeaways</h3>
             <ul>
-                <li><strong>Clear Slowing in Dementia:</strong> Healthy controls showed a strong, clean alpha peak around 9.5–10 Hz, whereas dementia groups shifted toward slower theta activity—most dramatically in Alzheimer’s.</li>
+                <li><strong>Clear Slowing in Dementia:</strong> Theta/Alpha ratio jumps 6.3× from CN (0.249) to AD (1.569). All three pairwise comparisons pass FDR correction (AD vs. CN: p(fdr) = 7.68 *10^-7, r = +0.749; FTD vs. CN: p(fdr) = 3.25 *10^-4, r = +0.611; AD vs. FTD: p(frd) = 0.038, r = +0.328)</li>
                 <li><strong>Better Subtype Separation:</strong> Looking at alpha waves alone didn't reliably separate Alzheimer’s from FTD, but combining slow and fast bands into the Theta/Alpha ratio clearly distinguished the two groups.</li>
-                <li><strong>An Important Limit with Memory Scores:</strong> Across all 87 participants, higher Theta/Alpha ratios lined up with lower MMSE scores (correlation &rho; = &minus;0.53). However, when looking only inside the dementia groups, that link weakened—showing that a single global ratio is great for spotting broad group patterns, but isn't enough on its own to predict an individual patient's exact stage.</li>
+                <li><strong>Memory Scores:</strong> Across all 87 participants, higher Theta/Alpha ratios lined up with lower MMSE scores (correlation &rho; = &minus;0.53, p = 1.02 *10^-7). However, inside dementia only group (AD + FTD), it gave a weaker link which is not statistically significant (correlation &rho; = &minus;0.193, p = 0.146). This is not enough on its own to predict a patient's exact stage.</li>
             </ul>
 
             <div class="figure-stack">
