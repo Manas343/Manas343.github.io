@@ -108,6 +108,13 @@
         .hero-content h2 { font-size: 1.2rem; color: var(--accent-color); margin-bottom: 20px; font-weight: 500; }
         .hero-content p { color: var(--text-gray); margin-bottom: 30px; font-size: 1.1rem; max-width: 600px; }
 
+        .hero-actions {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            align-items: center;
+        }
+
         .btn {
             display: inline-block;
             background-color: var(--accent-color);
@@ -116,9 +123,33 @@
             border-radius: 6px;
             text-decoration: none;
             font-weight: 500;
-            transition: opacity 0.2s, transform 0.2s;
+            border: 2px solid var(--accent-color);
+            transition: opacity 0.2s, transform 0.2s, background-color 0.2s;
         }
         .btn:hover { opacity: 0.9; transform: translateY(-2px); }
+
+        .btn-outline {
+            background-color: transparent;
+            color: var(--accent-color);
+        }
+        .btn-outline:hover {
+            background-color: rgba(14, 165, 233, 0.08);
+            opacity: 1;
+        }
+
+        .contact-line {
+            margin-top: 20px;
+            font-size: 0.9rem;
+            color: var(--text-gray);
+        }
+        .contact-line a {
+            color: var(--accent-color);
+            text-decoration: none;
+            font-weight: 500;
+        }
+        .contact-line a:hover {
+            text-decoration: underline;
+        }
 
         /* Highlights Section */
         section { margin-bottom: 80px; }
@@ -149,9 +180,12 @@
 
         /* Footer */
         footer { text-align: center; padding: 40px 0; color: var(--text-gray); border-top: 1px solid var(--border-light); font-size: 0.9rem; }
+        footer a { color: var(--accent-color); text-decoration: none; font-weight: 500; }
+        footer a:hover { text-decoration: underline; }
 
         @media (max-width: 768px) {
             .hero { flex-direction: column; text-align: center; gap: 30px; padding: 30px 20px; }
+            .hero-actions { justify-content: center; }
             #neural-canvas-left, #neural-canvas-right { width: 50%; }
             nav { flex-direction: column; align-items: flex-start; }
             .nav-links { width: 100%; justify-content: space-between; }
@@ -184,8 +218,13 @@
                 <h1>Hi, I'm Manas.</h1>
                 <h2>Bioengineering & Physics</h2>
                 <p>My academic journey is driven by a desire to realize the intersection of biological potential and technological innovation. Dedicated to solving societal problems via technology.</p>
-                <a href="manas resume_2.pdf" download class="btn">Download Resume (PDF)</a>
-                <p style="margin-top: 20px; font-size: 0.9rem; color: var(--text-gray);">manasgoel2009@gmail.com | +91-7206150310</p>
+                <div class="hero-actions">
+                    <a href="manas resume_2.pdf" download class="btn">Download Resume (PDF)</a>
+                    <a href="https://www.linkedin.com/in/manas-goel-464539269/" target="_blank" rel="noopener noreferrer" class="btn btn-outline">LinkedIn &rarr;</a>
+                </div>
+                <p class="contact-line">
+                    manasgoel2009@gmail.com | +91-7206150310 | <a href="https://www.linkedin.com/in/manas-goel-464539269/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+                </p>
             </div>
         </section>
 
@@ -217,7 +256,7 @@
 
         <!-- Footer -->
         <footer>
-            <p>&copy; 2026 Manas Goel.</p>
+            <p>&copy; 2026 Manas Goel &middot; <a href="https://www.linkedin.com/in/manas-goel-464539269/" target="_blank" rel="noopener noreferrer">LinkedIn</a></p>
         </footer>
     </div>
 
