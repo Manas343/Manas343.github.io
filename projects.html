@@ -224,10 +224,10 @@
                     <span class="tag">SciPy</span>
                 </div>
                 <p>
-                    Using a public dataset of 87 participants—including Alzheimer’s Disease (AD), Frontotemporal Dementia (FTD), and healthy controls—I built a Python program to analyze how resting-state brainwaves slow down in dementia, how they relate to standard memory test (MMSE) scores, and whether directional brainwaves can help tell AD and FTD apart.
+                    I used a public dataset of 87 participants—including Alzheimer’s Disease, Frontotemporal Dementia), and controls and built a Python program to analyze how brainwaves slow down in dementia, how they relate to standard memory test scores and whether directional brainwaves can help tell the subtypes apart.
                 </p>
                 <span class="toggle-hint">
-                    <span class="label-closed">View stats, methods &amp; figures</span>
+                    <span class="label-closed">View further</span>
                     <span class="label-open">Hide details</span>
                     <span class="chevron">&#9662;</span>
                 </span>
@@ -241,32 +241,30 @@
                     </div>
                     <div class="stat-pill">
                         <span class="stat-value">6.3&times;</span>
-                        <span class="stat-label">Higher median Theta/Alpha ratio in Alzheimer’s vs. controls</span>
+                        <span class="stat-label">Higher median Theta/Alpha ratio in Alzheimer’s vs controls</span>
                     </div>
                     <div class="stat-pill">
                         <span class="stat-value">&rho; = &minus;0.53</span>
-                        <span class="stat-label">Correlation between Theta/Alpha ratio and MMSE score</span>
+                        <span class="stat-label">Correlation between Theta/Alpha ratio and memory score</span>
                     </div>
                     <div class="stat-pill">
                         <span class="stat-value">73.4%</span>
-                        <span class="stat-label">Leave-one-subject-out accuracy separating AD from FTD using forward theta waves</span>
+                        <span class="stat-label">Leave-one-subject-out accuracy (AD vs FTD) using forward theta waves</span>
                     </div>
                 </div>
 
                 <h3>Key Features</h3>
                 <ul>
-                    <li><strong>Processing:</strong> Used ICA and ASR for filtering, Common Average Reference, and fixed-length epochs (4.0s).</li>
-                    <li><strong>Brainwave Frequency:</strong> Measured signal power across frequency bands (Delta, Theta, Alpha, and Beta) using Welch PSD (Power Spectral Density).</li>
-                    <li><strong>Traveling Waves (2D FFT):</strong> Tracked whether brainwaves ripple front-to-back or back-to-front along left (O1–P3–C3–F3–Fp1) and right (O2–P4–C4–F4–Fp2) electrode lines in 2-second windows, comparing real wave strength (in dB) against all 120 scrambled electrode orders to filter out noise, and tested AD vs. FTD separation with leave-one-subject-out cross-validation.</li>
-                    <li><strong>Visualizations:</strong> Generated 19-electrode scalp topomaps and grand-average power spectra.</li>
-                    <li><strong>Statistics:</strong> Applied non-parametric group comparisons with FDR correction and Spearman correlation analysis.</li>
+                    <li><strong>Processing:</strong> Used ICA and ASR for filtering, Common Average Reference, and fixed length epochs (4.0s).</li>
+                    <li><strong>Brainwave Frequency:</strong> Signal power across frequency bands (Delta, Theta, Alpha and Beta) using Welch PSD (Power Spectral Density).</li>
+                    <li><strong>Traveling Waves:</strong> Used 2D FFT to track brainwaves along left (O1–P3–C3–F3–Fp1) and right (O2–P4–C4–F4–Fp2) electrodes in 2-second windows. Compared real wave strength (in dB) against all 120 jumbled orders</li>
+                    <li><strong>Statistics</strong></li>
                 </ul>
 
                 <h3>Key Takeaways</h3>
                 <ul>
-                    <li><strong>Clear Slowing in Dementia:</strong> The Theta/Alpha ratio jumps 6.3&times; from CN (0.249) to AD (1.569), with all three pairwise comparisons passing FDR correction.</li>
-                    <li><strong>Dementia Subtypes:</strong> Relative Alpha alone fails to separate AD from FTD (p<sub>FDR</sub> = 0.259), whereas Relative Theta and the Theta/Alpha ratio clearly distinguish them.</li>
-                    <li><strong>Memory Scores:</strong> Across all 87 participants, higher Theta/Alpha ratios lined up with lower MMSE scores (&rho; = &minus;0.53, p = 1.02 &times; 10<sup>&minus;7</sup>). However, inside the dementia-only group (AD + FTD), the link was weaker and not statistically significant (&rho; = &minus;0.193, p = 0.146), showing it is not enough on its own to predict a patient's exact stage.</li>
+                    <li><strong>Slowing in Dementia:</strong> The Theta/Alpha ratio jumps 6.3&times; from CN (0.249) to AD (1.569)</li>
+                    <li><strong>Memory Scores:</strong> In all 87 participants, higher Theta/Alpha ratios corelated to lower MMSE scores (&rho; = &minus;0.53, p = 1.02 &times; 10<sup>&minus;7</sup>). However, inside the dementia-only group (AD + FTD), the link became weaker and statistically insignificant (&rho; = &minus;0.193, p = 0.146)It is not enough to predict a patient's exact stage.</li>
                     <li><strong>Forward Theta Waves Separate AD from FTD:</strong> Healthy controls (median +0.06 dB, p = 0.54 vs. 0) and FTD patients (&minus;0.02 dB, p = 0.54) showed no back-to-front theta waves above chance, whereas AD patients rose clearly above zero (+0.24 dB, p = 0.001), separating AD from both controls (p<sub>FDR</sub> = 0.024, r = +0.35) and FTD (p<sub>FDR</sub> = 0.024, r = +0.41). Unlike other connectivity metrics I tested, this signal had no link to Relative Theta power (&rho; = +0.10, p = 0.34) and stayed significant against both controls and FTD (both p = 0.02) even after controlling for band power and age. Using leave-one-subject-out testing, forward theta waves alone separated AD from FTD with 73.4% balanced accuracy (AUC = 0.69), outperforming the Theta/Alpha ratio on its own (63.8%).</li>
                 </ul>
 
