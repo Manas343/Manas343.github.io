@@ -517,3 +517,235 @@
                                 reveal="auto"
                                 alt="ISAAP Seed Sowing Robot 3D Model"
                                 auto-rotate
+                                camera-controls
+                                shadow-intensity="1">
+                            </model-viewer>
+                        </div>
+                        <p class="viewer-caption"><strong>3D View:</strong> Drag to spin the robot around and scroll to zoom in.</p>
+                    </div>
+
+                    <!-- Right Panel: Auto-Playing Tinkercad GIF -->
+                    <div class="isaap-panel-card">
+                        <div class="isaap-panel-head">Seed-Pouring Animation</div>
+                        <div class="isaap-stage stage-gif">
+                            <img src="isaap-seed-pouring.gif" alt="ISAAP servo and seed-pouring mechanism animation">
+                        </div>
+                        <p class="viewer-caption"><strong>How seeds drop:</strong> The servo swings forward so the bottle slides over the hole, drops a few seeds, and pulls back closed.</p>
+                    </div>
+                </div>
+
+                <h3>How It Works</h3>
+                <ul>
+                    <li><strong>Dropping the Seeds:</strong> We ran the robot on an Arduino Uno with an L293D motor driver, two DC motors, and a small servo. The servo pushes a seed bottle over a hole in the base so a few seeds drop out, then pulls it back. We set different wait times for each crop (Wheat: 1300 ms, Rajma: 800 ms, Mustard: 500 ms, Cotton: 350 ms) so the gaps stay even.</li>
+                    <li><strong>Watching Out for Bumps:</strong> An ultrasonic sensor (HC-SR04) on the front spots anything within 75 cm. When something gets in the way, the robot stops for a second and turns left or right—switching sides each time—so it keeps moving along the field.</li>
+                    <li><strong>Automatic Scarecrow:</strong> To keep birds and animals away, we also made a scarecrow using another Arduino, two PIR motion sensors, and an FC-04 sound sensor. If something moves or makes noise nearby, a buzzer rings and a servo arm waves.</li>
+                    <li><strong>Our Phone App:</strong> We built a simple Android app with MIT App Inventor that connects over Bluetooth. From the phone, you can pick the crop, switch between Automatic and Manual mode, and turn seed dropping on or off.</li>
+                </ul>
+
+                <h3>Wiring, App &amp; Real Build</h3>
+                <div class="media-grid-3">
+                    <div class="figure-card">
+                        <img class="fit-media" src="Issap-Seed Sowing.png" alt="ISAAP Seed Sowing Robot Tinkercad Circuit Diagram">
+                        <p class="figure-caption"><strong>Wiring Diagram:</strong> How we hooked up the Arduino Uno, L293D motor driver, both motors, ultrasonic sensor, and seed servo.</p>
+                    </div>
+                    <div class="figure-card">
+                        <img class="fit-media" src="isaap-app.png" alt="ISAAP Android Control App Interface">
+                        <p class="figure-caption"><strong>Our Phone App:</strong> The MIT App Inventor screen for picking seeds and switching between Automatic and Manual mode.</p>
+                    </div>
+                    <div class="figure-card">
+                        <img class="fit-media" src="isaap-actual-robot.jpg" alt="Photo of the actual ISAAP Seed Sowing Robot">
+                        <p class="figure-caption"><strong>The Real Robot:</strong> A photo of the actual robot we built in Class 9 out of eco-friendly materials.</p>
+                    </div>
+                </div>
+
+                <div class="doc-link-wrap">
+                    <p><strong>Slides &amp; Poster:</strong> Check out our full Class 9 presentation and science fair poster in one PDF.</p>
+                    <a href="isaap-ppt-poster.pdf" target="_blank" rel="noopener noreferrer" class="doc-btn">Open Slides &amp; Poster (PDF) &rarr;</a>
+                </div>
+
+                <!-- Collapsible Arduino Code -->
+                <details class="code-dropdown">
+                    <summary>See the Arduino Code (Seed Sowing Robot) &#9662;</summary>
+                    <pre><code>// Seed Sowing Robot (ISAAP)
+#include &lt;Servo.h&gt;
+Servo myservo;
+
+int motor1 = 2, motor2 = 5;
+int trig = 4, echo = 3;
+int serv = 1, pos = 120, delayv = 500;
+int n = 0, alt = 0, crop = 0, mode = 0;
+long duration, cm;
+
+void servo() {
+  myservo.write(pos);
+  if (serv == 1) {
+    for (pos = 120; pos &gt;= 20; pos -= 1) { myservo.write(pos); delay(3); }
+    while (pos &lt;= 120) { myservo.write(pos); delay(3); pos += 1; }
+  }
+}
+
+void ultrasonic() {
+  digitalWrite(trig, LOW);  delayMicroseconds(2);
+  digitalWrite(trig, HIGH); delayMicroseconds(10);
+  digitalWrite(trig, LOW);
+  pinMode(echo, INPUT);
+  duration = pulseIn(echo, HIGH);
+  cm = duration / 29 / 2;
+  delay(100);
+}
+
+void setup() {
+  Serial.begin(9600);
+  pinMode(motor1, OUTPUT); pinMode(motor2, OUTPUT);
+  pinMode(trig, OUTPUT);   pinMode(echo, INPUT);
+  myservo.attach(6);
+}
+
+void loop() {
+  if (Serial.available()) {
+    int val = Serial.read();
+    if (val == '0') mode = 0;                 // Automatic Mode
+    else if (val == '1') { mode = 1; digitalWrite(motor1, LOW); digitalWrite(motor2, LOW); }
+    else if (val == '2') {                    // Manual Forward + Sow
+      digitalWrite(motor1, HIGH); digitalWrite(motor2, HIGH);
+      delay(delayv);
+      digitalWrite(motor1, LOW);  digitalWrite(motor2, LOW);
+      servo();
+    }
+    else if (val == '4') { digitalWrite(motor2, HIGH); digitalWrite(motor1, LOW); delay(750); digitalWrite(motor2, LOW); }
+    else if (val == '5') { digitalWrite(motor1, HIGH); digitalWrite(motor2, LOW); delay(750); digitalWrite(motor1, LOW); }
+    else if (val == '6') { serv = 0; myservo.write(pos); }
+    else if (val == '7') serv = 1;
+    else if (val == '8') { delayv = 1300; crop = 1; } // Wheat
+    else if (val == '9') { delayv = 800;  crop = 1; } // Rajma
+    else if (val == 'A') { delayv = 500;  crop = 1; } // Mustard
+    else if (val == 'B') { delayv = 350;  crop = 1; } // Cotton
+  }
+
+  if (crop == 1 &amp;&amp; mode == 0) {
+    digitalWrite(motor1, HIGH); digitalWrite(motor2, HIGH);
+    delay(delayv / 3);
+    if (n == 0) { servo(); n++; }
+    else if (n == 3) n = 0;
+    else n++;
+
+    ultrasonic();
+    if (cm &lt; 75) {
+      digitalWrite(motor1, LOW); digitalWrite(motor2, LOW); delay(1000);
+      if (alt == 0) { digitalWrite(motor1, HIGH); delay(1800); alt = 1; }
+      else          { digitalWrite(motor2, HIGH); delay(1800); alt = 0; }
+    }
+  }
+}</code></pre>
+                </details>
+
+                <p class="attribution">
+                    Built in Class 9 with my friend Dev Jangra at O.P. Jindal Modern School, Hisar, using eco-friendly materials.
+                </p>
+            </div>
+        </details>
+
+        <!-- PROJECT 4: fMRI Cognitive Distraction -->
+        <div class="project-box project-static">
+            <div class="project-header">
+                <h2>fMRI Cognitive Distraction Analysis</h2>
+                <span class="year-tag">2025</span>
+            </div>
+            <div class="tags">
+                <span class="tag">Neuroimaging</span>
+                <span class="tag">Python</span>
+                <span class="tag">Data Analysis</span>
+            </div>
+            <p>
+                Explored functional MRI (fMRI) brain scan data using Python to examine how cognitive distraction alters activation patterns across attention-related brain regions.
+            </p>
+        </div>
+
+        <!-- PROJECT 5: Mobile Apps -->
+        <details class="project-box">
+            <summary class="project-summary">
+                <div class="project-header">
+                    <h2>Covidclear India &amp; SudoJunior Mobile Apps</h2>
+                    <span class="year-tag">2020</span>
+                </div>
+                <div class="tags">
+                    <span class="tag">MIT App Inventor</span>
+                    <span class="tag">Mobile Development</span>
+                    <span class="tag">UI Design</span>
+                </div>
+                <p>
+                    Created custom Android applications focused on public health awareness and accessible puzzle gaming.
+                </p>
+                <span class="toggle-hint">
+                    <span class="label-closed">Read more</span>
+                    <span class="label-open">Hide details</span>
+                    <span class="chevron">&#9662;</span>
+                </span>
+            </summary>
+
+            <div class="project-body">
+                <ul>
+                    <li><strong>Covidclear India:</strong> Recognized as MIT App Inventor of the Month (May 2020) in the Coronavirus App Challenge.</li>
+                    <li><strong>SudoJunior:</strong> A kid-friendly Sudoku puzzle app awarded Best Design (Teen Category) in September 2020.</li>
+                </ul>
+            </div>
+        </details>
+
+        <footer>
+            <p>&copy; 2026 Manas Goel.</p>
+        </footer>
+    </div>
+
+    <!-- Interactive Signal Wave Background Animation Script -->
+    <script>
+        const canvas = document.getElementById('projects-wave-canvas');
+        const ctx = canvas.getContext('2d');
+
+        let width, height;
+        function resize() {
+            const rect = canvas.parentElement.getBoundingClientRect();
+            width = canvas.width = rect.width;
+            height = canvas.height = rect.height;
+        }
+        window.addEventListener('resize', resize);
+        resize();
+
+        let mouseY = height / 2;
+        const header = document.querySelector('.page-header');
+        header.addEventListener('mousemove', (e) => {
+            const rect = header.getBoundingClientRect();
+            mouseY = e.clientY - rect.top;
+        });
+
+        let phase = 0;
+        const waves = [
+            { amp: 18, freq: 0.014, speed: 0.025, color: 'rgba(14, 165, 233, 0.45)', width: 2 },
+            { amp: 26, freq: 0.009, speed: 0.018, color: 'rgba(2, 132, 199, 0.28)', width: 1.6 },
+            { amp: 12, freq: 0.022, speed: 0.032, color: 'rgba(56, 189, 248, 0.35)', width: 1.2 }
+        ];
+
+        function animate() {
+            ctx.clearRect(0, 0, width, height);
+            const mouseShift = (mouseY - height / 2) * 0.12;
+
+            waves.forEach((w, idx) => {
+                ctx.beginPath();
+                for (let x = 0; x <= width; x += 6) {
+                    const y = height / 2 + mouseShift * (idx * 0.4 + 0.5) +
+                              Math.sin(x * w.freq + phase * (idx + 1) * 0.6) * w.amp;
+                    if (x === 0) ctx.moveTo(x, y);
+                    else ctx.lineTo(x, y);
+                }
+                ctx.strokeStyle = w.color;
+                ctx.lineWidth = w.width;
+                ctx.stroke();
+            });
+
+            phase += 0.03;
+            requestAnimationFrame(animate);
+        }
+
+        animate();
+    </script>
+</body>
+</html>
