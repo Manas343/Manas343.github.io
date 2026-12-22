@@ -1,4 +1,427 @@
-<!-- PROJECT 3: ISAAP -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Projects | Manas Goel</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <script type="module" src="https://ajax.googleapis.com/ajax/libs/model-viewer/3.5.0/model-viewer.min.js"></script>
+    <style>
+        :root { 
+            --bg-white: #f8fafc; 
+            --text-dark: #0f172a; 
+            --text-gray: #475569; 
+            --border-light: #cbd5e1;
+            --accent-color: #0ea5e9; /* Sleek Ocean Teal / Cyan Accent */
+            --accent-light: #e0f2fe;
+        }
+        
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Inter', sans-serif; background: var(--bg-white); color: var(--text-dark); line-height: 1.6; position: relative; overflow-x: hidden; }
+        .container { max-width: 1000px; margin: 0 auto; padding: 0 20px; position: relative; z-index: 1; }
+        
+        /* Unified Navigation */
+        nav { 
+            display: flex; justify-content: space-between; align-items: center; padding: 25px 0; 
+            border-bottom: 1px solid var(--border-light); margin-bottom: 40px; flex-wrap: wrap; gap: 15px; 
+            background: rgba(248, 250, 252, 0.9); backdrop-filter: blur(8px); position: sticky; top: 0; z-index: 10;
+        }
+        .nav-logo { font-weight: 700; font-size: 1.2rem; color: var(--text-dark); text-decoration: none; letter-spacing: -0.5px; }
+        .nav-logo span { color: var(--accent-color); }
+        .nav-links { display: flex; flex-wrap: wrap; gap: 15px; align-items: center; }
+        .nav-links a { text-decoration: none; color: var(--text-gray); font-size: 0.95rem; font-weight: 500; transition: color 0.2s; }
+        .nav-links a:hover { color: var(--accent-color); }
+        .nav-links a.active { color: var(--accent-color); border-bottom: 2px solid var(--accent-color); padding-bottom: 4px; }
+        
+        /* Page Header with Interactive Signal Wave Background */
+        .page-header {
+            padding: 50px; border-radius: 24px; 
+            background: linear-gradient(135deg, rgba(224, 242, 254, 0.85) 0%, rgba(241, 245, 249, 0.92) 100%);
+            box-shadow: 0 15px 35px -5px rgba(14, 165, 233, 0.1);
+            border: 1px solid rgba(14, 165, 233, 0.2); 
+            margin-bottom: 50px; text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        #projects-wave-canvas {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 0;
+            opacity: 0.45;
+        }
+
+        .page-header h1, .page-header p {
+            position: relative;
+            z-index: 1;
+        }
+        .page-header h1 { font-size: 2.5rem; margin-bottom: 10px; font-weight: 700; letter-spacing: -1px; color: var(--text-dark); }
+
+        /* Expandable Project Cards */
+        .project-box { 
+            border: 1px solid var(--border-light); border-radius: 14px; margin-bottom: 24px; 
+            background: rgba(255, 255, 255, 0.95);
+            transition: border-color 0.2s, box-shadow 0.2s, transform 0.2s;
+            overflow: hidden;
+        }
+        .project-box:hover { border-color: var(--accent-color); box-shadow: 0 12px 20px -5px rgba(14, 165, 233, 0.12); transform: translateY(-2px); }
+
+        .project-summary {
+            padding: 28px 32px;
+            cursor: pointer;
+            list-style: none;
+            user-select: none;
+        }
+        .project-summary::-webkit-details-marker { display: none; }
+
+        .project-static {
+            padding: 28px 32px;
+        }
+
+        .project-body {
+            padding: 0 32px 30px 32px;
+            border-top: 1px solid #e2e8f0;
+            padding-top: 22px;
+            animation: fadeIn 0.25s ease;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(-4px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .project-header { display: flex; justify-content: space-between; align-items: flex-start; flex-wrap: wrap; gap: 10px; margin-bottom: 12px; }
+        .project-box h2 { font-size: 1.4rem; color: var(--text-dark); letter-spacing: -0.3px; }
+        .year-tag { font-family: monospace; font-size: 0.85rem; color: var(--accent-color); font-weight: 700; background: var(--accent-light); padding: 4px 10px; border-radius: 6px; white-space: nowrap; }
+        
+        .tags { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; }
+        .tag { font-size: 0.8rem; font-weight: 500; color: #0369a1; background: var(--accent-light); padding: 4px 10px; border-radius: 20px; }
+
+        .project-box p { color: var(--text-gray); font-size: 0.96rem; margin-bottom: 14px; }
+        .project-summary p:last-of-type, .project-static p:last-child { margin-bottom: 0; }
+        .project-box h3 { font-size: 1.05rem; color: var(--text-dark); margin: 22px 0 10px 0; }
+        .project-body h3:first-child { margin-top: 0; }
+        .project-box ul { list-style-type: disc; padding-left: 20px; margin-bottom: 18px; }
+        .project-body ul:last-child { margin-bottom: 0; }
+        .project-box li { color: var(--text-gray); font-size: 0.95rem; margin-bottom: 8px; }
+        .project-box li strong { color: var(--text-dark); }
+
+        /* Expand / Collapse Hint */
+        .toggle-hint {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            margin-top: 14px;
+            font-size: 0.88rem;
+            font-weight: 600;
+            color: var(--accent-color);
+        }
+        .toggle-hint .chevron {
+            display: inline-block;
+            transition: transform 0.25s ease;
+        }
+        details[open] .toggle-hint .chevron {
+            transform: rotate(180deg);
+        }
+        details[open] .toggle-hint .label-closed { display: none; }
+        details:not([open]) .toggle-hint .label-open { display: none; }
+
+        /* Key Stats Strip */
+        .stats-strip {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 14px;
+            margin: 0 0 24px 0;
+        }
+        .stat-pill {
+            background: #f0f9ff;
+            border: 1px solid #bae6fd;
+            border-radius: 10px;
+            padding: 14px 16px;
+        }
+        .stat-value { font-size: 1.35rem; font-weight: 700; color: #0284c7; display: block; }
+        .stat-label { font-size: 0.85rem; color: var(--text-gray); }
+
+        /* Figures Layout */
+        .figure-stack { display: flex; flex-direction: column; gap: 22px; margin: 22px 0; }
+        .figure-card {
+            background: #f8fafc;
+            border: 1px solid var(--border-light);
+            border-radius: 10px;
+            padding: 16px;
+        }
+        .figure-card img {
+            width: 100%;
+            height: auto;
+            border-radius: 6px;
+            display: block;
+            margin-bottom: 12px;
+            background: #ffffff;
+        }
+        .figure-caption {
+            font-size: 0.9rem;
+            color: var(--text-gray);
+            line-height: 1.5;
+            margin-bottom: 0 !important;
+        }
+        .figure-caption strong { color: var(--text-dark); }
+
+        /* ISAAP 3D Viewer, Media Grid, PDF Link & Code Block */
+        .viewer-3d-wrap {
+            background: linear-gradient(135deg, #f0f9ff 0%, #f8fafc 100%);
+            border: 1px solid var(--border-light);
+            border-radius: 12px;
+            overflow: hidden;
+            margin: 20px 0;
+        }
+        model-viewer {
+            width: 100%;
+            height: 360px;
+            background-color: transparent;
+        }
+        .viewer-caption {
+            padding: 10px 16px;
+            font-size: 0.85rem;
+            color: var(--text-gray);
+            border-top: 1px solid #e2e8f0;
+            background: #ffffff;
+            margin-bottom: 0 !important;
+        }
+        .media-grid-3 {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 18px;
+            align-items: start;
+            margin: 20px 0;
+        }
+        .figure-card img.fit-media {
+            max-height: 320px;
+            width: auto;
+            max-width: 100%;
+            margin: 0 auto 12px auto;
+            object-fit: contain;
+        }
+        .doc-link-wrap {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 12px;
+            padding: 16px 20px;
+            background: #f0f9ff;
+            border: 1px solid #bae6fd;
+            border-radius: 10px;
+            margin: 20px 0;
+        }
+        .doc-link-wrap p {
+            margin-bottom: 0 !important;
+            font-size: 0.92rem;
+            color: var(--text-gray);
+        }
+        .doc-link-wrap strong { color: var(--text-dark); }
+        .doc-btn {
+            display: inline-block;
+            background-color: var(--accent-color);
+            color: #ffffff;
+            padding: 10px 20px;
+            border-radius: 8px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 0.9rem;
+            white-space: nowrap;
+            transition: opacity 0.2s, transform 0.2s;
+        }
+        .doc-btn:hover { opacity: 0.9; transform: translateY(-1px); }
+        .code-dropdown {
+            margin-top: 18px;
+            border: 1px solid var(--border-light);
+            border-radius: 10px;
+            overflow: hidden;
+            background: #0f172a;
+        }
+        .code-dropdown summary {
+            padding: 12px 16px;
+            cursor: pointer;
+            color: #e2e8f0;
+            font-weight: 600;
+            font-size: 0.9rem;
+            background: #1e293b;
+            list-style: none;
+        }
+        .code-dropdown summary::-webkit-details-marker { display: none; }
+        .code-dropdown pre {
+            padding: 16px;
+            overflow-x: auto;
+            font-family: monospace;
+            font-size: 0.82rem;
+            line-height: 1.5;
+            color: #bae6fd;
+            max-height: 360px;
+        }
+
+        .attribution {
+            font-size: 0.82rem;
+            color: #64748b;
+            border-top: 1px solid #e2e8f0;
+            padding-top: 14px;
+            margin-top: 10px;
+            margin-bottom: 0 !important;
+        }
+
+        footer { text-align: center; padding: 40px 0; color: var(--text-gray); border-top: 1px solid var(--border-light); margin-top: 50px; font-size: 0.9rem; }
+
+        @media (max-width: 768px) {
+            nav { flex-direction: column; align-items: flex-start; }
+            .nav-links { width: 100%; justify-content: space-between; }
+            .page-header { padding: 35px 20px; }
+            .project-summary, .project-static { padding: 22px; }
+            .project-body { padding: 18px 22px 24px 22px; }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Universal Navigation Bar -->
+        <nav>
+            <a href="index.html" class="nav-logo">Manas <span>Goel</span></a>
+            <div class="nav-links">
+                <a href="index.html">Home</a>
+                <a href="academics.html">Academics</a>
+                <a href="projects.html" class="active">Projects</a>
+                <a href="awards.html">Awards</a>
+                <a href="extracurricular.html">Extracurriculars</a>
+                <a href="gallery.html">Photo Gallery</a>
+            </div>
+        </nav>
+
+        <div class="page-header">
+            <canvas id="projects-wave-canvas"></canvas>
+            <h1>Research &amp; Projects</h1>
+            <p style="color: var(--text-gray);">Bioengineering, Computational Neuroscience, Robotics, and App Development</p>
+        </div>
+
+        <!-- PROJECT 1: EEG Dementia Study -->
+        <details class="project-box">
+            <summary class="project-summary">
+                <div class="project-header">
+                    <h2>Independent Study: EEG Patterns in Dementia Patients</h2>
+                    <span class="year-tag">2026</span>
+                </div>
+                
+                <p>
+                    I used a public dataset of 87 participants (including Alzheimer’s Disease, Frontotemporal Dementia and controls) and built a Python program to analyze how brainwaves slow down in dementia, how they relate to standard memory test scores and whether directional brainwaves can help tell the subtypes apart.
+                </p>
+                <span class="toggle-hint">
+                    <span class="label-closed">View further</span>
+                    <span class="label-open">Hide details</span>
+                    <span class="chevron">&#9662;</span>
+                </span>
+            </summary>
+
+            <div class="project-body">
+                <div class="stats-strip">
+                    <div class="stat-pill">
+                        <span class="stat-value">87</span>
+                        <span class="stat-label">EEG recordings (36 AD, 22 FTD, 29 Controls)</span>
+                    </div>
+                    <div class="stat-pill">
+                        <span class="stat-value">6.3&times;</span>
+                        <span class="stat-label">Higher median Theta/Alpha ratio in Alzheimer’s vs controls</span>
+                    </div>
+                    <div class="stat-pill">
+                        <span class="stat-value">&rho; = &minus;0.53</span>
+                        <span class="stat-label">Correlation between Theta/Alpha ratio and memory score</span>
+                    </div>
+                    <div class="stat-pill">
+                        <span class="stat-value">73.4%</span>
+                        <span class="stat-label">Accuracy (AD vs FTD) using forward theta waves</span>
+                    </div>
+                </div>
+
+                <h3>Key Features</h3>
+                <ul>
+                    <li><strong>Processing:</strong> Used ICA and ASR for filtering, Common Average Reference, and fixed length epochs (4.0s).</li>
+                    <li><strong>Brainwave Frequency:</strong> Signal power across frequency bands (Delta, Theta, Alpha and Beta) using Welch PSD (Power Spectral Density).</li>
+                    <li><strong>Traveling Waves:</strong> Used 2D FFT to find brainwaves along left (O1–P3–C3–F3–Fp1) and right (O2–P4–C4–F4–Fp2) electrodes in 2-second windows. Compared real wave strength (in dB) against all 120 jumbled orders of electrodes.</li>
+                    <li><strong>Statistics</strong></li>
+                </ul>
+
+                <h3>Key Takeaways</h3>
+                <ul>
+                    <li><strong>Slowing in Dementia:</strong> The Theta/Alpha ratio jumps 6.3&times; from CN (0.249) to AD (1.569)</li>
+                    <li><strong>Memory Scores:</strong> Higher Theta/Alpha ratios correlated to lower MMSE scores (&rho; = &minus;0.53, p = 1.02 &times; 10<sup>&minus;7</sup>). However, inside the dementia-only group (AD + FTD), the link became weaker and statistically insignificant (&rho; = &minus;0.193, p = 0.146). It is not enough to predict a patient's exact stage.</li>
+                    <li><strong>Forward Theta Waves distinguish AD from FTD:</strong> Controls (median +0.06 dB, p = 0.54) and FTD (&minus;0.02 dB, p = 0.54) showed travelling theta waves no better than guessing randomly, whereas AD patients did show(+0.24 dB, p = 0.001). Unlike other metrics I tested (like spatial connectivity bw elecrodes and temporal variations in individual eeg), this signal had no link to Relative Theta power (&rho; = +0.10, p = 0.34) even after controlling for age and band power. Using leave-one-subject-out testing, forward theta waves differentiated AD from FTD with 73.4% balanced accuracy, beating the Theta/Alpha ratio alone(63.8%).</li>
+                </ul>
+
+                <div class="figure-stack">
+                    <div class="figure-card">
+                        <img src="fig1_grand_average_psd.png" alt="Average resting-state EEG power across 1 to 30 Hz">
+                        <p class="figure-caption"><strong>Figure 1:</strong> Average EEG power (shaded bands are &plusmn; standard error). Controls peak in the alpha band (~10 Hz), while the Alzheimer's group shows a smaller alpha peak and higher theta power.</p>
+                    </div>
+
+                    <div class="figure-card">
+                        <img src="fig2_theta_alpha_topomaps.png" alt="Average Theta/Alpha ratio mapped across 19 scalp electrodes">
+                        <p class="figure-caption"><strong>Figure 2:</strong> Average Theta/Alpha ratio across 19 scalp electrodes. Ratios stay low in controls, rise slightly on the sides in FTD, and increase steeply on frontal and temporal parts in AD.</p>
+                    </div>
+
+                    <div class="figure-card">
+                        <img src="fig3_mmse_correlation.png" alt="Participant Theta/Alpha ratio plotted against MMSE memory score">
+                        <p class="figure-caption"><strong>Figure 3:</strong>Theta/Alpha ratio plotted against MMSE memory scores. Controls stay at 30/30 (MMSE) with lower ratios, while AD and FTD scores vary much more.</p>
+                    </div>
+
+                    <div class="figure-card">
+                        <img src="fig_final_theta_traveling_waves.png" alt="Forward theta traveling waves across AD, FTD, and healthy controls">
+                        <p class="figure-caption"><strong>Figure 4:</strong>  Right shows that the AD jump is not just a side effect of higher theta power or age (p = 0.02 against both controls and FTD).</p>
+                    </div>
+
+                    <div class="figure-card">
+                        <img src="fig5_theta_wave_accuracy.png" alt="Out-of-sample AD vs FTD separation using forward theta waves">
+                        <p class="figure-caption"><strong>Figure 5</strong>  </p>
+                    </div>
+                </div>
+
+                <p class="attribution">
+                    This is an independent high school research project not clinical reserach or a diagnostic tool. Data source used: OpenNeuro Dataset ds004504 (Miltiadous et al., <em>Data</em>, 2023).
+                </p>
+            </div>
+        </details>
+
+        <!-- PROJECT 2: Gamified Physical Therapy -->
+        <details class="project-box">
+            <summary class="project-summary">
+                <div class="project-header">
+                    <h2>Gamified Physical Therapy for Cerebral Palsy</h2>
+                    <span class="year-tag">2025 - 2026</span>
+                </div>
+                <div class="tags">
+                    <span class="tag">Bioengineering</span>
+                    <span class="tag">Hardware Prototyping</span>
+                    <span class="tag">Mobile App</span>
+                    <span class="tag">Healthcare Tech</span>
+                </div>
+                <p>
+                    Designed an interactive mobile game paired with a custom squeeze-sensor ball to turn repetitive hand, palm, and finger rehabilitation exercises into engaging gameplay for children with Cerebral Palsy.
+                </p>
+                <span class="toggle-hint">
+                    <span class="label-closed">Read more</span>
+                    <span class="label-open">Hide details</span>
+                    <span class="chevron">&#9662;</span>
+                </span>
+            </summary>
+
+            <div class="project-body">
+                <ul>
+                    <li><strong>Hardware-App Integration:</strong> Built a pressure-sensitive ball that sends real-time squeeze input to a mobile game, rewarding consistent grip effort.</li>
+                    <li><strong>Field Testing:</strong> Successfully tested with around 7 young children at the Divyang Punarvas and Swasthya Kendra physiotherapy lab in Hisar.</li>
+                </ul>
+            </div>
+        </details>
+
+        <!-- PROJECT 3: ISAAP -->
         <details class="project-box" id="isaap-card">
             <style>
                 #isaap-card .isaap-tabs {
@@ -680,3 +1103,92 @@ void loop() {
                 })();
             </script>
         </details>
+
+        <!-- PROJECT 5: Mobile Apps -->
+        <details class="project-box">
+            <summary class="project-summary">
+                <div class="project-header">
+                    <h2>Covidclear India &amp; SudoJunior Mobile Apps</h2>
+                    <span class="year-tag">2020</span>
+                </div>
+                <div class="tags">
+                    <span class="tag">MIT App Inventor</span>
+                    <span class="tag">Mobile Development</span>
+                    <span class="tag">UI Design</span>
+                </div>
+                <p>
+                    Created custom Android applications focused on public health awareness and accessible puzzle gaming.
+                </p>
+                <span class="toggle-hint">
+                    <span class="label-closed">Read more</span>
+                    <span class="label-open">Hide details</span>
+                    <span class="chevron">&#9662;</span>
+                </span>
+            </summary>
+
+            <div class="project-body">
+                <ul>
+                    <li><strong>Covidclear India:</strong> Recognized as MIT App Inventor of the Month (May 2020) in the Coronavirus App Challenge.</li>
+                    <li><strong>SudoJunior:</strong> A kid-friendly Sudoku puzzle app awarded Best Design (Teen Category) in September 2020.</li>
+                </ul>
+            </div>
+        </details>
+
+        <footer>
+            <p>&copy; 2026 Manas Goel.</p>
+        </footer>
+    </div>
+
+    <!-- Interactive Signal Wave Background Animation Script -->
+    <script>
+        const canvas = document.getElementById('projects-wave-canvas');
+        const ctx = canvas.getContext('2d');
+
+        let width, height;
+        function resize() {
+            const rect = canvas.parentElement.getBoundingClientRect();
+            width = canvas.width = rect.width;
+            height = canvas.height = rect.height;
+        }
+        window.addEventListener('resize', resize);
+        resize();
+
+        let mouseY = height / 2;
+        const header = document.querySelector('.page-header');
+        header.addEventListener('mousemove', (e) => {
+            const rect = header.getBoundingClientRect();
+            mouseY = e.clientY - rect.top;
+        });
+
+        let phase = 0;
+        const waves = [
+            { amp: 18, freq: 0.014, speed: 0.025, color: 'rgba(14, 165, 233, 0.45)', width: 2 },
+            { amp: 26, freq: 0.009, speed: 0.018, color: 'rgba(2, 132, 199, 0.28)', width: 1.6 },
+            { amp: 12, freq: 0.022, speed: 0.032, color: 'rgba(56, 189, 248, 0.35)', width: 1.2 }
+        ];
+
+        function animate() {
+            ctx.clearRect(0, 0, width, height);
+            const mouseShift = (mouseY - height / 2) * 0.12;
+
+            waves.forEach((w, idx) => {
+                ctx.beginPath();
+                for (let x = 0; x <= width; x += 6) {
+                    const y = height / 2 + mouseShift * (idx * 0.4 + 0.5) +
+                              Math.sin(x * w.freq + phase * (idx + 1) * 0.6) * w.amp;
+                    if (x === 0) ctx.moveTo(x, y);
+                    else ctx.lineTo(x, y);
+                }
+                ctx.strokeStyle = w.color;
+                ctx.lineWidth = w.width;
+                ctx.stroke();
+            });
+
+            phase += 0.03;
+            requestAnimationFrame(animate);
+        }
+
+        animate();
+    </script>
+</body>
+</html>
