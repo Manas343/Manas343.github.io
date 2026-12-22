@@ -170,25 +170,62 @@
         }
         .figure-caption strong { color: var(--text-dark); }
 
-        /* ISAAP 3D Viewer, Media Grid, PDF Link & Code Block */
-        .viewer-3d-wrap {
-            background: linear-gradient(135deg, #f0f9ff 0%, #f8fafc 100%);
+        /* ISAAP Side-by-Side 3D + GIF Panels, Media Grid, PDF Link & Code Block */
+        .isaap-split {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 18px;
+            margin: 18px 0 22px 0;
+        }
+        .isaap-panel-card {
+            display: flex;
+            flex-direction: column;
             border: 1px solid var(--border-light);
             border-radius: 12px;
             overflow: hidden;
-            margin: 20px 0;
+            background: #ffffff;
         }
-        model-viewer {
+        .isaap-panel-head {
+            padding: 10px 14px;
+            background: #f0f9ff;
+            border-bottom: 1px solid #bae6fd;
+            font-size: 0.86rem;
+            font-weight: 600;
+            color: #0369a1;
+        }
+        .isaap-stage {
+            height: 300px;
             width: 100%;
-            height: 360px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+        }
+        .isaap-stage.stage-3d {
+            background: linear-gradient(135deg, #f0f9ff 0%, #f8fafc 100%);
+        }
+        .isaap-stage.stage-gif {
+            background: #ffffff;
+            padding: 8px;
+        }
+        .isaap-stage model-viewer {
+            width: 100%;
+            height: 100%;
             background-color: transparent;
         }
-        .viewer-caption {
-            padding: 10px 16px;
-            font-size: 0.85rem;
+        .isaap-stage img {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+            display: block;
+        }
+        .isaap-panel-card .viewer-caption {
+            flex: 1;
+            padding: 10px 14px;
+            font-size: 0.84rem;
             color: var(--text-gray);
             border-top: 1px solid #e2e8f0;
-            background: #ffffff;
+            background: #f8fafc;
             margin-bottom: 0 !important;
         }
         .media-grid-3 {
@@ -280,6 +317,8 @@
             .page-header { padding: 35px 20px; }
             .project-summary, .project-static { padding: 22px; }
             .project-body { padding: 18px 22px 24px 22px; }
+            .isaap-split { grid-template-columns: 1fr; }
+            .isaap-stage { height: 260px; }
         }
     </style>
 </head>
@@ -423,104 +462,6 @@
 
         <!-- PROJECT 3: ISAAP -->
         <details class="project-box" id="isaap-card">
-            <style>
-                #isaap-card .isaap-tabs {
-                    display: flex;
-                    gap: 8px;
-                    padding: 12px 16px;
-                    background: #ffffff;
-                    border-bottom: 1px solid #e2e8f0;
-                    flex-wrap: wrap;
-                }
-                #isaap-card .isaap-tab-btn {
-                    padding: 7px 14px;
-                    border-radius: 8px;
-                    border: 1px solid #cbd5e1;
-                    background: #f8fafc;
-                    color: #475569;
-                    font-family: inherit;
-                    font-size: 0.86rem;
-                    font-weight: 600;
-                    cursor: pointer;
-                    transition: all 0.2s;
-                }
-                #isaap-card .isaap-tab-btn:hover {
-                    border-color: #0ea5e9;
-                    color: #0284c7;
-                }
-                #isaap-card .isaap-tab-btn.active {
-                    background: #0ea5e9;
-                    border-color: #0ea5e9;
-                    color: #ffffff;
-                }
-                #isaap-card .isaap-panel {
-                    display: none;
-                }
-                #isaap-card .isaap-panel.active {
-                    display: block;
-                }
-                #isaap-card .isaap-mech-canvas {
-                    width: 100%;
-                    height: auto;
-                    display: block;
-                    background: linear-gradient(180deg, #f0f9ff 0%, #f8fafc 82%, #e2e8f0 100%);
-                }
-                #isaap-card .isaap-controls {
-                    display: flex;
-                    flex-wrap: wrap;
-                    align-items: center;
-                    justify-content: space-between;
-                    gap: 10px;
-                    padding: 12px 16px;
-                    background: #f8fafc;
-                    border-top: 1px solid #e2e8f0;
-                }
-                #isaap-card .isaap-btn-group {
-                    display: flex;
-                    flex-wrap: wrap;
-                    gap: 8px;
-                }
-                #isaap-card .isaap-action-btn {
-                    padding: 7px 14px;
-                    border-radius: 7px;
-                    border: 1px solid #0ea5e9;
-                    background: #0ea5e9;
-                    color: #ffffff;
-                    font-family: inherit;
-                    font-size: 0.84rem;
-                    font-weight: 600;
-                    cursor: pointer;
-                    transition: opacity 0.2s;
-                }
-                #isaap-card .isaap-action-btn:hover { opacity: 0.9; }
-                #isaap-card .isaap-action-btn.secondary {
-                    background: #ffffff;
-                    color: #0284c7;
-                }
-                #isaap-card .isaap-action-btn.secondary.running {
-                    background: #0f172a;
-                    border-color: #0f172a;
-                    color: #ffffff;
-                }
-                #isaap-card .isaap-crop-btn {
-                    padding: 5px 10px;
-                    border-radius: 999px;
-                    border: 1px solid #cbd5e1;
-                    background: #ffffff;
-                    color: #475569;
-                    font-family: inherit;
-                    font-size: 0.8rem;
-                    font-weight: 500;
-                    cursor: pointer;
-                }
-                #isaap-card .isaap-crop-btn.active {
-                    background: #e0f2fe;
-                    border-color: #0ea5e9;
-                    color: #0369a1;
-                    font-weight: 600;
-                }
-            </style>
-
             <summary class="project-summary">
                 <div class="project-header">
                     <h2>ISAAP – Smart Farming Robot (Built in Class 9)</h2>
@@ -537,7 +478,7 @@
                     Back in Class 9, my friend Dev and I wanted to build something simple that could actually help farmers save time and effort. So we put together ISAAP (Integrated System of Automation in Agricultural Practices) using eco-friendly materials—a seed-sowing robot, an automatic scarecrow, and a Bluetooth phone app we made ourselves.
                 </p>
                 <span class="toggle-hint">
-                    <span class="label-closed">See 3D robot, seed-drop demo &amp; code</span>
+                    <span class="label-closed">See 3D robot, animation &amp; code</span>
                     <span class="label-open">Hide details</span>
                     <span class="chevron">&#9662;</span>
                 </span>
@@ -563,632 +504,16 @@
                     </div>
                 </div>
 
-                <!-- Interactive Window: 3D Prototype + Seed-Pouring Demo -->
-                <h3>Interactive Robot Window</h3>
-                <div class="viewer-3d-wrap">
-                    <div class="isaap-tabs">
-                        <button type="button" class="isaap-tab-btn active" data-target="isaap-panel-3d">3D Model</button>
-                        <button type="button" class="isaap-tab-btn" data-target="isaap-panel-mech">Seed-Pouring Demo</button>
-                    </div>
-
-                    <!-- Tab 1: 3D Prototype (poster removed so the photo won't flash first) -->
-                    <div id="isaap-panel-3d" class="isaap-panel active">
-                        <model-viewer
-                            src="isaap-robot.glb"
-                            loading="eager"
-                            reveal="auto"
-                            alt="ISAAP Seed Sowing Robot 3D Model"
-                            auto-rotate
-                            camera-controls
-                            shadow-intensity="1">
-                        </model-viewer>
-                        <p class="viewer-caption"><strong>3D View:</strong> Drag around to spin the robot and scroll to zoom in. Switch to <strong>Seed-Pouring Demo</strong> above to see the bottle mechanism move.</p>
-                    </div>
-
-                    <!-- Tab 2: Interactive Seed-Pouring Mechanism -->
-                    <div id="isaap-panel-mech" class="isaap-panel">
-                        <canvas id="isaap-mech-canvas" class="isaap-mech-canvas" width="680" height="290"></canvas>
-                        <div class="isaap-controls">
-                            <div class="isaap-btn-group">
-                                <button type="button" id="isaap-drop-btn" class="isaap-action-btn">Drop Seeds Once</button>
-                                <button type="button" id="isaap-auto-btn" class="isaap-action-btn secondary">Start Auto Mode</button>
-                            </div>
-                            <div class="isaap-btn-group" id="isaap-crop-btns">
-                                <button type="button" class="isaap-crop-btn active" data-crop="wheat">Wheat (1300 ms)</button>
-                                <button type="button" class="isaap-crop-btn" data-crop="rajma">Rajma (800 ms)</button>
-                                <button type="button" class="isaap-crop-btn" data-crop="mustard">Mustard (500 ms)</button>
-                                <button type="button" class="isaap-crop-btn" data-crop="cotton">Cotton (350 ms)</button>
-                            </div>
-                        </div>
-                        <p class="viewer-caption"><strong>How the bottle drops seeds:</strong> Just like our Arduino code, the servo swings from 120&deg; to 20&deg;, sliding the seed bottle right over the hole so a few seeds fall onto the soil, then pulls it back closed.</p>
-                    </div>
-                </div>
-
-                <h3>How It Works</h3>
-                <ul>
-                    <li><strong>Dropping the Seeds:</strong> We ran the robot on an Arduino Uno with an L293D motor driver, two DC motors, and a small servo. The servo pushes a seed bottle over a hole in the base so a few seeds drop out, then pulls it back. We set different wait times for each crop (Wheat: 1300 ms, Rajma: 800 ms, Mustard: 500 ms, Cotton: 350 ms) so the gaps stay even.</li>
-                    <li><strong>Watching Out for Bumps:</strong> An ultrasonic sensor (HC-SR04) on the front spots anything within 75 cm. When something gets in the way, the robot stops for a second and turns left or right—switching sides each time—so it keeps moving along the field.</li>
-                    <li><strong>Automatic Scarecrow:</strong> To keep birds and animals away, we also made a scarecrow using another Arduino, two PIR motion sensors, and an FC-04 sound sensor. If something moves or makes noise nearby, a buzzer rings and a servo arm waves.</li>
-                    <li><strong>Our Phone App:</strong> We built a simple Android app with MIT App Inventor that connects over Bluetooth. From the phone, you can pick the crop, switch between Automatic and Manual mode, and turn seed dropping on or off.</li>
-                </ul>
-
-                <h3>Wiring, App &amp; Real Build</h3>
-                <div class="media-grid-3">
-                    <div class="figure-card">
-                        <img class="fit-media" src="Issap-Seed Sowing.png" alt="ISAAP Seed Sowing Robot Tinkercad Circuit Diagram">
-                        <p class="figure-caption"><strong>Wiring Diagram:</strong> How we hooked up the Arduino Uno, L293D motor driver, both motors, ultrasonic sensor, and seed servo.</p>
-                    </div>
-                    <div class="figure-card">
-                        <img class="fit-media" src="isaap-app.png" alt="ISAAP Android Control App Interface">
-                        <p class="figure-caption"><strong>Our Phone App:</strong> The MIT App Inventor screen for picking seeds and switching between Automatic and Manual mode.</p>
-                    </div>
-                    <div class="figure-card">
-                        <img class="fit-media" src="isaap-actual-robot.jpg" alt="Photo of the actual ISAAP Seed Sowing Robot">
-                        <p class="figure-caption"><strong>The Real Robot:</strong> A photo of the actual robot we built in Class 9 out of eco-friendly materials.</p>
-                    </div>
-                </div>
-
-                <div class="doc-link-wrap">
-                    <p><strong>Slides &amp; Poster:</strong> Check out our full Class 9 presentation and science fair poster in one PDF.</p>
-                    <a href="isaap-ppt-poster.pdf" target="_blank" rel="noopener noreferrer" class="doc-btn">Open Slides &amp; Poster (PDF) &rarr;</a>
-                </div>
-
-                <!-- Collapsible Arduino Code -->
-                <details class="code-dropdown">
-                    <summary>See the Arduino Code (Seed Sowing Robot) &#9662;</summary>
-                    <pre><code>// Seed Sowing Robot (ISAAP)
-#include &lt;Servo.h&gt;
-Servo myservo;
-
-int motor1 = 2, motor2 = 5;
-int trig = 4, echo = 3;
-int serv = 1, pos = 120, delayv = 500;
-int n = 0, alt = 0, crop = 0, mode = 0;
-long duration, cm;
-
-void servo() {
-  myservo.write(pos);
-  if (serv == 1) {
-    for (pos = 120; pos &gt;= 20; pos -= 1) { myservo.write(pos); delay(3); }
-    while (pos &lt;= 120) { myservo.write(pos); delay(3); pos += 1; }
-  }
-}
-
-void ultrasonic() {
-  digitalWrite(trig, LOW);  delayMicroseconds(2);
-  digitalWrite(trig, HIGH); delayMicroseconds(10);
-  digitalWrite(trig, LOW);
-  pinMode(echo, INPUT);
-  duration = pulseIn(echo, HIGH);
-  cm = duration / 29 / 2;
-  delay(100);
-}
-
-void setup() {
-  Serial.begin(9600);
-  pinMode(motor1, OUTPUT); pinMode(motor2, OUTPUT);
-  pinMode(trig, OUTPUT);   pinMode(echo, INPUT);
-  myservo.attach(6);
-}
-
-void loop() {
-  if (Serial.available()) {
-    int val = Serial.read();
-    if (val == '0') mode = 0;                 // Automatic Mode
-    else if (val == '1') { mode = 1; digitalWrite(motor1, LOW); digitalWrite(motor2, LOW); }
-    else if (val == '2') {                    // Manual Forward + Sow
-      digitalWrite(motor1, HIGH); digitalWrite(motor2, HIGH);
-      delay(delayv);
-      digitalWrite(motor1, LOW);  digitalWrite(motor2, LOW);
-      servo();
-    }
-    else if (val == '4') { digitalWrite(motor2, HIGH); digitalWrite(motor1, LOW); delay(750); digitalWrite(motor2, LOW); }
-    else if (val == '5') { digitalWrite(motor1, HIGH); digitalWrite(motor2, LOW); delay(750); digitalWrite(motor1, LOW); }
-    else if (val == '6') { serv = 0; myservo.write(pos); }
-    else if (val == '7') serv = 1;
-    else if (val == '8') { delayv = 1300; crop = 1; } // Wheat
-    else if (val == '9') { delayv = 800;  crop = 1; } // Rajma
-    else if (val == 'A') { delayv = 500;  crop = 1; } // Mustard
-    else if (val == 'B') { delayv = 350;  crop = 1; } // Cotton
-  }
-
-  if (crop == 1 &amp;&amp; mode == 0) {
-    digitalWrite(motor1, HIGH); digitalWrite(motor2, HIGH);
-    delay(delayv / 3);
-    if (n == 0) { servo(); n++; }
-    else if (n == 3) n = 0;
-    else n++;
-
-    ultrasonic();
-    if (cm &lt; 75) {
-      digitalWrite(motor1, LOW); digitalWrite(motor2, LOW); delay(1000);
-      if (alt == 0) { digitalWrite(motor1, HIGH); delay(1800); alt = 1; }
-      else          { digitalWrite(motor2, HIGH); delay(1800); alt = 0; }
-    }
-  }
-}</code></pre>
-                </details>
-
-                <p class="attribution">
-                    Built in Class 9 with my friend Dev Jangra at O.P. Jindal Modern School, Hisar, using eco-friendly materials.
-                </p>
-            </div>
-
-            <script>
-                (function () {
-                    const card = document.getElementById('isaap-card');
-                    if (!card) return;
-
-                    // Tab switching between 3D model and Seed-Pouring Demo
-                    const tabBtns = card.querySelectorAll('.isaap-tab-btn');
-                    const panels = card.querySelectorAll('.isaap-panel');
-                    tabBtns.forEach(btn => {
-                        btn.addEventListener('click', () => {
-                            const targetId = btn.getAttribute('data-target');
-                            tabBtns.forEach(b => b.classList.remove('active'));
-                            panels.forEach(p => p.classList.remove('active'));
-                            btn.classList.add('active');
-                            const target = card.querySelector('#' + targetId);
-                            if (target) target.classList.add('active');
-                        });
-                    });
-
-                    // Seed-Pouring Mechanism Simulation
-                    const canvas = document.getElementById('isaap-mech-canvas');
-                    if (!canvas) return;
-                    const ctx = canvas.getContext('2d');
-
-                    const crops = {
-                        wheat:   { name: 'Wheat',   delay: 1300, color: '#d97706', stroke: '#92400e', r: 3.3 },
-                        rajma:   { name: 'Rajma',   delay: 800,  color: '#991b1b', stroke: '#450a0a', r: 4.5 },
-                        mustard: { name: 'Mustard', delay: 500,  color: '#eab308', stroke: '#854d0e', r: 2.7 },
-                        cotton:  { name: 'Cotton',  delay: 350,  color: '#ffffff', stroke: '#64748b', r: 4.0 }
-                    };
-
-                    // Static seed coordinates tucked safely inside the bottle
-                    const bottleSeeds = [
-                        [-15, 110], [-6, 112], [3, 110], [12, 111], [-12, 118], [-2, 119],
-                        [8, 118], [16, 119], [-16, 125], [-7, 126], [2, 125], [11, 126],
-                        [-11, 132], [-2, 133], [7, 132], [-7, 139], [1, 139], [8, 138],
-                        [-4, 144], [4, 144]
-                    ];
-
-                    let currentCrop = crops.wheat;
-                    let servoAngle = 120;      // 120 = closed, 20 = bottle over hole
-                    let sweepPhase = 'idle';   // 'idle' | 'opening' | 'holding' | 'closing'
-                    let holdTimer = 0;
-                    let seedsLeft = 0;
-                    let dropCooldown = 0;
-                    let autoMode = false;
-                    let autoWait = 0.25;
-                    let soilOffset = 0;
-                    let wheelAngle = 0;
-                    let droppedTotal = 0;
-                    let fallingSeeds = [];
-                    let landedSeeds = [];
-
-                    const dropBtn = document.getElementById('isaap-drop-btn');
-                    const autoBtn = document.getElementById('isaap-auto-btn');
-                    const cropBtns = card.querySelectorAll('.isaap-crop-btn');
-
-                    function triggerDrop() {
-                        if (sweepPhase === 'idle') {
-                            sweepPhase = 'opening';
-                        }
-                    }
-
-                    dropBtn.addEventListener('click', () => {
-                        triggerDrop();
-                    });
-
-                    autoBtn.addEventListener('click', () => {
-                        autoMode = !autoMode;
-                        autoBtn.textContent = autoMode ? 'Stop Auto Mode' : 'Start Auto Mode';
-                        autoBtn.classList.toggle('running', autoMode);
-                        if (autoMode && sweepPhase === 'idle') {
-                            autoWait = 0.25;
-                        }
-                    });
-
-                    cropBtns.forEach(btn => {
-                        btn.addEventListener('click', () => {
-                            cropBtns.forEach(b => b.classList.remove('active'));
-                            btn.classList.add('active');
-                            const key = btn.getAttribute('data-crop');
-                            if (crops[key]) {
-                                currentCrop = crops[key];
-                                if (autoMode) {
-                                    autoWait = Math.min(autoWait, currentCrop.delay / 1000);
-                                }
-                            }
-                        });
-                    });
-
-                    let lastTime = performance.now();
-
-                    function frame(now) {
-                        const dt = Math.min((now - lastTime) / 1000, 0.05);
-                        lastTime = now;
-
-                        // Update servo sweep (matches 120 -> 20 -> 120 in Arduino code)
-                        if (sweepPhase === 'opening') {
-                            servoAngle -= 240 * dt;
-                            if (servoAngle <= 20) {
-                                servoAngle = 20;
-                                sweepPhase = 'holding';
-                                holdTimer = 0.26;
-                                seedsLeft = 4 + (Math.random() > 0.45 ? 1 : 0);
-                                dropCooldown = 0;
-                            }
-                        } else if (sweepPhase === 'holding') {
-                            if (seedsLeft > 0) {
-                                dropCooldown -= dt;
-                                if (dropCooldown <= 0) {
-                                    fallingSeeds.push({
-                                        x: 363 + (Math.random() - 0.5) * 14,
-                                        y: 148,
-                                        vx: (Math.random() - 0.5) * 20,
-                                        vy: 40 + Math.random() * 25,
-                                        color: currentCrop.color,
-                                        stroke: currentCrop.stroke,
-                                        r: currentCrop.r
-                                    });
-                                    seedsLeft--;
-                                    droppedTotal++;
-                                    dropCooldown = 0.045;
-                                }
-                            }
-                            holdTimer -= dt;
-                            if (holdTimer <= 0 && seedsLeft === 0) {
-                                sweepPhase = 'closing';
-                            }
-                        } else if (sweepPhase === 'closing') {
-                            servoAngle += 240 * dt;
-                            if (servoAngle >= 120) {
-                                servoAngle = 120;
-                                sweepPhase = 'idle';
-                                if (autoMode) {
-                                    autoWait = currentCrop.delay / 1000;
-                                }
-                            }
-                        } else if (autoMode) {
-                            autoWait -= dt;
-                            if (autoWait <= 0) {
-                                sweepPhase = 'opening';
-                            }
-                        }
-
-                        // Move soil & spin wheels while Auto Mode is running
-                        const scrollSpeed = autoMode ? 58 : 0;
-                        soilOffset = (soilOffset + scrollSpeed * dt) % 36;
-                        if (autoMode) {
-                            wheelAngle += (scrollSpeed / 36) * dt;
-                        }
-
-                        // Update falling seeds
-                        for (let i = fallingSeeds.length - 1; i >= 0; i--) {
-                            const s = fallingSeeds[i];
-                            s.vy += 680 * dt;
-                            s.x += s.vx * dt;
-                            s.y += s.vy * dt;
-                            if (s.y >= 246 - s.r) {
-                                s.y = 246 - s.r - (Math.random() * 2);
-                                landedSeeds.push({
-                                    x: s.x,
-                                    y: s.y,
-                                    color: s.color,
-                                    stroke: s.stroke,
-                                    r: s.r
-                                });
-                                fallingSeeds.splice(i, 1);
-                            }
-                        }
-
-                        // Scroll & trim landed seeds
-                        for (let i = landedSeeds.length - 1; i >= 0; i--) {
-                            landedSeeds[i].x -= scrollSpeed * dt;
-                            if (landedSeeds[i].x < 20) landedSeeds.splice(i, 1);
-                        }
-                        if (landedSeeds.length > 55) {
-                            landedSeeds.splice(0, landedSeeds.length - 55);
-                        }
-
-                        // --- Draw Scene ---
-                        ctx.clearRect(0, 0, canvas.width, canvas.height);
-
-                        // Compute rigid linkage geometry
-                        const t = (120 - servoAngle) / 100;
-                        const px = 210, py = 108, hornLen = 46, rodLen = 94, attachY = 92;
-                        const visAngle = -2.25 + t * 1.5;
-                        const hx = px + hornLen * Math.cos(visAngle);
-                        const hy = py + hornLen * Math.sin(visAngle);
-                        const dy = attachY - hy;
-                        const dx = Math.sqrt(Math.max(0, rodLen * rodLen - dy * dy));
-                        const attachX = hx + dx;
-                        const bx = attachX + 27;
-
-                        // Ground / soil band
-                        ctx.fillStyle = '#cbd5e1';
-                        ctx.fillRect(0, 246, canvas.width, 44);
-                        ctx.strokeStyle = '#64748b';
-                        ctx.lineWidth = 2;
-                        ctx.beginPath();
-                        ctx.moveTo(0, 246);
-                        ctx.lineTo(canvas.width, 246);
-                        ctx.stroke();
-
-                        // Scrolling soil ticks
-                        ctx.strokeStyle = '#94a3b8';
-                        ctx.lineWidth = 1.5;
-                        for (let gx = -soilOffset; gx < canvas.width + 36; gx += 36) {
-                            ctx.beginPath();
-                            ctx.moveTo(gx, 256);
-                            ctx.lineTo(gx + 14, 256);
-                            ctx.moveTo(gx + 18, 270);
-                            ctx.lineTo(gx + 28, 270);
-                            ctx.stroke();
-                        }
-
-                        // Robot wheels under baseplate
-                        [195, 465].forEach(wx => {
-                            ctx.save();
-                            ctx.translate(wx, 206);
-                            ctx.fillStyle = '#334155';
-                            ctx.beginPath();
-                            ctx.arc(0, 0, 38, 0, Math.PI * 2);
-                            ctx.fill();
-                            ctx.fillStyle = '#94a3b8';
-                            ctx.beginPath();
-                            ctx.arc(0, 0, 22, 0, Math.PI * 2);
-                            ctx.fill();
-                            ctx.rotate(wheelAngle);
-                            ctx.strokeStyle = '#334155';
-                            ctx.lineWidth = 3;
-                            for (let k = 0; k < 4; k++) {
-                                ctx.rotate(Math.PI / 2);
-                                ctx.beginPath();
-                                ctx.moveTo(0, 0);
-                                ctx.lineTo(20, 0);
-                                ctx.stroke();
-                            }
-                            ctx.restore();
-                            // Wheel struts
-                            ctx.fillStyle = '#64748b';
-                            ctx.fillRect(wx - 6, 166, 12, 34);
-                        });
-
-                        // Baseplate split into two parts leaving an actual hole (341 to 385)
-                        ctx.fillStyle = '#0f172a';
-                        ctx.fillRect(125, 152, 216, 14);
-                        ctx.fillRect(385, 152, 140, 14);
-
-                        // Chute edges under hole
-                        ctx.strokeStyle = '#475569';
-                        ctx.lineWidth = 3;
-                        ctx.beginPath();
-                        ctx.moveTo(341, 166);
-                        ctx.lineTo(348, 182);
-                        ctx.moveTo(385, 166);
-                        ctx.lineTo(378, 182);
-                        ctx.stroke();
-
-                        // Front ultrasonic sensor silhouette (HC-SR04)
-                        ctx.fillStyle = '#0284c7';
-                        ctx.fillRect(512, 126, 13, 26);
-                        ctx.fillStyle = '#cbd5e1';
-                        ctx.fillRect(525, 130, 6, 8);
-                        ctx.fillRect(525, 141, 6, 8);
-
-                        // Slider guide label near hole
-                        ctx.fillStyle = '#475569';
-                        ctx.font = '600 11px Inter, sans-serif';
-                        ctx.textAlign = 'center';
-                        ctx.fillText('HOLE', 363, 198);
-
-                        // Seed bottle (slides horizontally with servo)
-                        ctx.save();
-                        ctx.beginPath();
-                        ctx.roundRect(bx - 27, 64, 54, 64, [12, 12, 4, 4]);
-                        ctx.fillStyle = 'rgba(186, 230, 253, 0.55)';
-                        ctx.fill();
-                        ctx.strokeStyle = '#0284c7';
-                        ctx.lineWidth = 2;
-                        ctx.stroke();
-
-                        // Bottle funnel neck down to hole height
-                        ctx.beginPath();
-                        ctx.moveTo(bx - 27, 124);
-                        ctx.lineTo(bx - 14, 146);
-                        ctx.lineTo(bx - 14, 152);
-                        ctx.lineTo(bx + 14, 152);
-                        ctx.lineTo(bx + 14, 146);
-                        ctx.lineTo(bx + 27, 124);
-                        ctx.closePath();
-                        ctx.fillStyle = 'rgba(186, 230, 253, 0.7)';
-                        ctx.fill();
-                        ctx.stroke();
-
-                        // Bottle cap on top
-                        ctx.fillStyle = '#0ea5e9';
-                        ctx.fillRect(bx - 13, 56, 26, 9);
-
-                        // Seeds inside bottle
-                        bottleSeeds.forEach(([sx, sy]) => {
-                            ctx.beginPath();
-                            ctx.arc(bx + sx, sy, currentCrop.r, 0, Math.PI * 2);
-                            ctx.fillStyle = currentCrop.color;
-                            ctx.fill();
-                            ctx.strokeStyle = currentCrop.stroke;
-                            ctx.lineWidth = 1;
-                            ctx.stroke();
-                        });
-                        ctx.restore();
-
-                        // Servo motor body (mounted on baseplate)
-                        ctx.fillStyle = '#1d4ed8';
-                        ctx.beginPath();
-                        ctx.roundRect(174, 102, 52, 50, 5);
-                        ctx.fill();
-                        ctx.fillStyle = '#1e3a8a';
-                        ctx.fillRect(166, 114, 68, 7);
-
-                        // Servo rotating horn
-                        ctx.strokeStyle = '#f8fafc';
-                        ctx.lineWidth = 10;
-                        ctx.lineCap = 'round';
-                        ctx.beginPath();
-                        ctx.moveTo(px, py);
-                        ctx.lineTo(hx, hy);
-                        ctx.stroke();
-                        ctx.strokeStyle = '#334155';
-                        ctx.lineWidth = 1.5;
-                        ctx.stroke();
-
-                        // Pushrod connecting servo horn to bottle
-                        ctx.strokeStyle = '#475569';
-                        ctx.lineWidth = 4;
-                        ctx.lineCap = 'round';
-                        ctx.beginPath();
-                        ctx.moveTo(hx, hy);
-                        ctx.lineTo(attachX, attachY);
-                        ctx.stroke();
-
-                        // Pivot & joint pins
-                        [[px, py], [hx, hy], [attachX, attachY]].forEach(([jx, jy]) => {
-                            ctx.fillStyle = '#0f172a';
-                            ctx.beginPath();
-                            ctx.arc(jx, jy, 4.5, 0, Math.PI * 2);
-                            ctx.fill();
-                            ctx.fillStyle = '#e2e8f0';
-                            ctx.beginPath();
-                            ctx.arc(jx, jy, 2, 0, Math.PI * 2);
-                            ctx.fill();
-                        });
-
-                        // Falling & landed seeds
-                        [...fallingSeeds, ...landedSeeds].forEach(s => {
-                            ctx.beginPath();
-                            ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
-                            ctx.fillStyle = s.color;
-                            ctx.fill();
-                            ctx.strokeStyle = s.stroke;
-                            ctx.lineWidth = 1;
-                            ctx.stroke();
-                        });
-
-                        // Simple live status labels
-                        ctx.textAlign = 'left';
-                        ctx.fillStyle = '#0f172a';
-                        ctx.font = '700 13px Inter, sans-serif';
-                        ctx.fillText('Servo angle: ' + Math.round(servoAngle) + '\u00B0', 18, 28);
-                        ctx.fillStyle = sweepPhase === 'holding' ? '#0284c7' : '#64748b';
-                        ctx.font = '600 12px Inter, sans-serif';
-                        const statusText = sweepPhase === 'holding'
-                            ? 'Over hole — dropping ' + currentCrop.name + ' seeds!'
-                            : (sweepPhase === 'idle' ? 'Closed (waiting)' : 'Sliding bottle...');
-                        ctx.fillText(statusText, 18, 46);
-
-                        ctx.textAlign = 'right';
-                        ctx.fillStyle = '#475569';
-                        ctx.font = '600 12px Inter, sans-serif';
-                        ctx.fillText('Seeds dropped: ' + droppedTotal, canvas.width - 18, 28);
-                        ctx.fillStyle = '#64748b';
-                        ctx.font = '500 11px Inter, sans-serif';
-                        ctx.fillText('Bottle', bx, 48);
-
-                        requestAnimationFrame(frame);
-                    }
-
-                    requestAnimationFrame(frame);
-                })();
-            </script>
-        </details>
-
-        <!-- PROJECT 5: Mobile Apps -->
-        <details class="project-box">
-            <summary class="project-summary">
-                <div class="project-header">
-                    <h2>Covidclear India &amp; SudoJunior Mobile Apps</h2>
-                    <span class="year-tag">2020</span>
-                </div>
-                <div class="tags">
-                    <span class="tag">MIT App Inventor</span>
-                    <span class="tag">Mobile Development</span>
-                    <span class="tag">UI Design</span>
-                </div>
-                <p>
-                    Created custom Android applications focused on public health awareness and accessible puzzle gaming.
-                </p>
-                <span class="toggle-hint">
-                    <span class="label-closed">Read more</span>
-                    <span class="label-open">Hide details</span>
-                    <span class="chevron">&#9662;</span>
-                </span>
-            </summary>
-
-            <div class="project-body">
-                <ul>
-                    <li><strong>Covidclear India:</strong> Recognized as MIT App Inventor of the Month (May 2020) in the Coronavirus App Challenge.</li>
-                    <li><strong>SudoJunior:</strong> A kid-friendly Sudoku puzzle app awarded Best Design (Teen Category) in September 2020.</li>
-                </ul>
-            </div>
-        </details>
-
-        <footer>
-            <p>&copy; 2026 Manas Goel.</p>
-        </footer>
-    </div>
-
-    <!-- Interactive Signal Wave Background Animation Script -->
-    <script>
-        const canvas = document.getElementById('projects-wave-canvas');
-        const ctx = canvas.getContext('2d');
-
-        let width, height;
-        function resize() {
-            const rect = canvas.parentElement.getBoundingClientRect();
-            width = canvas.width = rect.width;
-            height = canvas.height = rect.height;
-        }
-        window.addEventListener('resize', resize);
-        resize();
-
-        let mouseY = height / 2;
-        const header = document.querySelector('.page-header');
-        header.addEventListener('mousemove', (e) => {
-            const rect = header.getBoundingClientRect();
-            mouseY = e.clientY - rect.top;
-        });
-
-        let phase = 0;
-        const waves = [
-            { amp: 18, freq: 0.014, speed: 0.025, color: 'rgba(14, 165, 233, 0.45)', width: 2 },
-            { amp: 26, freq: 0.009, speed: 0.018, color: 'rgba(2, 132, 199, 0.28)', width: 1.6 },
-            { amp: 12, freq: 0.022, speed: 0.032, color: 'rgba(56, 189, 248, 0.35)', width: 1.2 }
-        ];
-
-        function animate() {
-            ctx.clearRect(0, 0, width, height);
-            const mouseShift = (mouseY - height / 2) * 0.12;
-
-            waves.forEach((w, idx) => {
-                ctx.beginPath();
-                for (let x = 0; x <= width; x += 6) {
-                    const y = height / 2 + mouseShift * (idx * 0.4 + 0.5) +
-                              Math.sin(x * w.freq + phase * (idx + 1) * 0.6) * w.amp;
-                    if (x === 0) ctx.moveTo(x, y);
-                    else ctx.lineTo(x, y);
-                }
-                ctx.strokeStyle = w.color;
-                ctx.lineWidth = w.width;
-                ctx.stroke();
-            });
-
-            phase += 0.03;
-            requestAnimationFrame(animate);
-        }
-
-        animate();
-    </script>
-</body>
-</html>
+                <!-- Side-by-Side 3D Model + Auto-Playing Seed-Pouring GIF -->
+                <h3>3D Prototype &amp; Seed-Pouring Mechanism</h3>
+                <div class="isaap-split">
+                    <!-- Left Panel: Interactive 3D Viewer -->
+                    <div class="isaap-panel-card">
+                        <div class="isaap-panel-head">Interactive 3D Model</div>
+                        <div class="isaap-stage stage-3d">
+                            <model-viewer
+                                src="isaap-robot.glb"
+                                loading="eager"
+                                reveal="auto"
+                                alt="ISAAP Seed Sowing Robot 3D Model"
+                                auto-rotate
