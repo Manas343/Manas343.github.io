@@ -170,7 +170,7 @@
         }
         .figure-caption strong { color: var(--text-dark); }
 
-        /* ISAAP 3D Viewer, Media Grid & Code Block */
+        /* ISAAP 3D Viewer, Media Grid, PDF Link & Code Block */
         .viewer-3d-wrap {
             background: linear-gradient(135deg, #f0f9ff 0%, #f8fafc 100%);
             border: 1px solid var(--border-light);
@@ -191,12 +191,51 @@
             background: #ffffff;
             margin-bottom: 0 !important;
         }
-        .media-grid-2 {
+        .media-grid-3 {
             display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
             gap: 18px;
+            align-items: start;
             margin: 20px 0;
         }
+        .figure-card img.fit-media {
+            max-height: 320px;
+            width: auto;
+            max-width: 100%;
+            margin: 0 auto 12px auto;
+            object-fit: contain;
+        }
+        .doc-link-wrap {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 12px;
+            padding: 16px 20px;
+            background: #f0f9ff;
+            border: 1px solid #bae6fd;
+            border-radius: 10px;
+            margin: 20px 0;
+        }
+        .doc-link-wrap p {
+            margin-bottom: 0 !important;
+            font-size: 0.92rem;
+            color: var(--text-gray);
+        }
+        .doc-link-wrap strong { color: var(--text-dark); }
+        .doc-btn {
+            display: inline-block;
+            background-color: var(--accent-color);
+            color: #ffffff;
+            padding: 10px 20px;
+            border-radius: 8px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 0.9rem;
+            white-space: nowrap;
+            transition: opacity 0.2s, transform 0.2s;
+        }
+        .doc-btn:hover { opacity: 0.9; transform: translateY(-1px); }
         .code-dropdown {
             margin-top: 18px;
             border: 1px solid var(--border-light);
@@ -428,7 +467,7 @@
                     <!-- Option A: Export .GLTF/.GLB from Tinkercad and upload as isaap-robot.glb -->
                     <model-viewer
                         src="isaap-robot.glb"
-                        poster="robot.png"
+                        poster="isaap-actual-robot.jpg"
                         alt="ISAAP Seed Sowing Robot 3D Model"
                         auto-rotate
                         camera-controls
@@ -449,16 +488,25 @@
                     <li><strong>Android Control App:</strong> Built with MIT App Inventor to connect over Bluetooth, select crops, switch between Automatic and Manual modes, and toggle seed dispensing on demand.</li>
                 </ul>
 
-                <h3>Circuit Diagram &amp; CAD Views</h3>
-                <div class="media-grid-2">
+                <h3>Circuit Diagram, App &amp; Prototype</h3>
+                <div class="media-grid-3">
                     <div class="figure-card">
-                        <img src="Issap-Seed Sowing.png" alt="ISAAP Seed Sowing Robot Tinkercad Circuit Diagram">
+                        <img class="fit-media" src="Issap-Seed Sowing.png" alt="ISAAP Seed Sowing Robot Tinkercad Circuit Diagram">
                         <p class="figure-caption"><strong>Circuit Diagram:</strong> Arduino Uno wired to L293D motor driver, dual DC motors, HC-SR04 ultrasonic sensor, and seed-dispensing servo.</p>
                     </div>
                     <div class="figure-card">
-                        <img src="Seed Sowing Robot.png" alt="ISAAP Seed Sowing Robot Underside 3D CAD">
-                        <p class="figure-caption"><strong>3D CAD Underside:</strong> Chassis layout showing motor mounts, ultrasonic sensor slot, and servo dispenser placement.</p>
+                        <img class="fit-media" src="isaap-app.png" alt="ISAAP Android Control App Interface">
+                        <p class="figure-caption"><strong>ISAAP Android App:</strong> MIT App Inventor interface for selecting crops and switching between Automatic and Manual sowing modes.</p>
                     </div>
+                    <div class="figure-card">
+                        <img class="fit-media" src="isaap-actual-robot.jpg" alt="Photo of the actual ISAAP Seed Sowing Robot">
+                        <p class="figure-caption"><strong>Actual Robot Prototype:</strong> Completed hardware build of the ISAAP seed-sowing robot made with eco-friendly materials.</p>
+                    </div>
+                </div>
+
+                <div class="doc-link-wrap">
+                    <p><strong>Presentation &amp; Poster:</strong> View the full ISAAP slide deck and exhibition poster in one PDF.</p>
+                    <a href="isaap-ppt-poster.pdf" target="_blank" rel="noopener noreferrer" class="doc-btn">View PPT &amp; Poster (PDF) &rarr;</a>
                 </div>
 
                 <!-- Collapsible Arduino Code -->
