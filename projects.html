@@ -224,7 +224,7 @@
                     <span class="tag">SciPy</span>
                 </div>
                 <p>
-                    I used a public dataset of 87 participants—including Alzheimer’s Disease, Frontotemporal Dementia), and controls and built a Python program to analyze how brainwaves slow down in dementia, how they relate to standard memory test scores and whether directional brainwaves can help tell the subtypes apart.
+                    I used a public dataset of 87 participants (including Alzheimer’s Disease, Frontotemporal Dementia, and controls) and built a Python program to analyze how brainwaves slow down in dementia, how they relate to standard memory test scores and whether directional brainwaves can help tell the subtypes apart.
                 </p>
                 <span class="toggle-hint">
                     <span class="label-closed">View further</span>
@@ -249,7 +249,7 @@
                     </div>
                     <div class="stat-pill">
                         <span class="stat-value">73.4%</span>
-                        <span class="stat-label">Leave-one-subject-out accuracy (AD vs FTD) using forward theta waves</span>
+                        <span class="stat-label">Accuracy (AD vs FTD) using forward theta waves</span>
                     </div>
                 </div>
 
@@ -257,31 +257,31 @@
                 <ul>
                     <li><strong>Processing:</strong> Used ICA and ASR for filtering, Common Average Reference, and fixed length epochs (4.0s).</li>
                     <li><strong>Brainwave Frequency:</strong> Signal power across frequency bands (Delta, Theta, Alpha and Beta) using Welch PSD (Power Spectral Density).</li>
-                    <li><strong>Traveling Waves:</strong> Used 2D FFT to track brainwaves along left (O1–P3–C3–F3–Fp1) and right (O2–P4–C4–F4–Fp2) electrodes in 2-second windows. Compared real wave strength (in dB) against all 120 jumbled orders</li>
+                    <li><strong>Traveling Waves:</strong> Used 2D FFT to find brainwaves along left (O1–P3–C3–F3–Fp1) and right (O2–P4–C4–F4–Fp2) electrodes in 2-second windows. Compared real wave strength (in dB) against all 120 jumbled orders of electrodes.</li>
                     <li><strong>Statistics</strong></li>
                 </ul>
 
                 <h3>Key Takeaways</h3>
                 <ul>
                     <li><strong>Slowing in Dementia:</strong> The Theta/Alpha ratio jumps 6.3&times; from CN (0.249) to AD (1.569)</li>
-                    <li><strong>Memory Scores:</strong> In all 87 participants, higher Theta/Alpha ratios corelated to lower MMSE scores (&rho; = &minus;0.53, p = 1.02 &times; 10<sup>&minus;7</sup>). However, inside the dementia-only group (AD + FTD), the link became weaker and statistically insignificant (&rho; = &minus;0.193, p = 0.146)It is not enough to predict a patient's exact stage.</li>
-                    <li><strong>Forward Theta Waves Separate AD from FTD:</strong> Controls (median +0.06 dB, p = 0.54) and FTD (&minus;0.02 dB, p = 0.54) showed no travelling theta waves above chance, whereas AD patients did(+0.24 dB, p = 0.001). Unlike other metrics I tested, this signal had no link to Relative Theta power (&rho; = +0.10, p = 0.34) even after controling for age and band power. Using leave-one-subject-out testing, forward theta waves differentiated AD from FTD with 73.4% balanced accuracy, outperforming the Theta/Alpha ratio on its own (63.8%).</li>
+                    <li><strong>Memory Scores:</strong> Higher Theta/Alpha ratios correlated to lower MMSE scores (&rho; = &minus;0.53, p = 1.02 &times; 10<sup>&minus;7</sup>). However, inside the dementia-only group (AD + FTD), the link became weaker and statistically insignificant (&rho; = &minus;0.193, p = 0.146). It is not enough to predict a patient's exact stage.</li>
+                    <li><strong>Forward Theta Waves distinguish AD from FTD:</strong> Controls (median +0.06 dB, p = 0.54) and FTD (&minus;0.02 dB, p = 0.54) showed travelling theta waves no better than guessing randomly, whereas AD patients did show(+0.24 dB, p = 0.001). Unlike other metrics I tested (like spatial connectivity bw elecrodes and temporal variations in individual eeg), this signal had no link to Relative Theta power (&rho; = +0.10, p = 0.34) even after controlling for age and band power. Using leave-one-subject-out testing, forward theta waves differentiated AD from FTD with 73.4% balanced accuracy, beating the Theta/Alpha ratio alone(63.8%).</li>
                 </ul>
 
                 <div class="figure-stack">
                     <div class="figure-card">
                         <img src="fig1_grand_average_psd.png" alt="Average resting-state EEG power across 1 to 30 Hz">
-                        <p class="figure-caption"><strong>Figure 1:</strong> Average resting-state EEG power (shaded bands show &plusmn; standard error). Healthy controls peak in the alpha band (~10 Hz), while the Alzheimer's group shows a smaller, lower-frequency alpha peak and higher theta activity.</p>
+                        <p class="figure-caption"><strong>Figure 1:</strong> Average EEG power (shaded bands are &plusmn; standard error). Controls peak in the alpha band (~10 Hz), while the Alzheimer's group shows a smaller alpha peak and higher theta power.</p>
                     </div>
 
                     <div class="figure-card">
                         <img src="fig2_theta_alpha_topomaps.png" alt="Average Theta/Alpha ratio mapped across 19 scalp electrodes">
-                        <p class="figure-caption"><strong>Figure 2:</strong> Average Theta/Alpha ratio across 19 scalp electrodes. Ratios stay low across the whole head in controls, rise slightly on the sides in FTD, and increase sharply across frontal and temporal regions in AD.</p>
+                        <p class="figure-caption"><strong>Figure 2:</strong> Average Theta/Alpha ratio across 19 scalp electrodes. Ratios stay low in controls, rise slightly on the sides in FTD, and increase steeply on frontal and temporal parts in AD.</p>
                     </div>
 
                     <div class="figure-card">
                         <img src="fig3_mmse_correlation.png" alt="Participant Theta/Alpha ratio plotted against MMSE memory score">
-                        <p class="figure-caption"><strong>Figure 3:</strong> Average Theta/Alpha ratio plotted against MMSE memory scores (out of 30). Controls cluster at 30/30 (MMSE) with low ratios, while AD and FTD scores vary much more widely.</p>
+                        <p class="figure-caption"><strong>Figure 3:</strong>Theta/Alpha ratio plotted against MMSE memory scores. Controls stay at 30/30 (MMSE) with lower ratios, while AD and FTD scores vary much more.</p>
                     </div>
 
                     <div class="figure-card">
