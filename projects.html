@@ -170,6 +170,27 @@
         }
         .figure-caption strong { color: var(--text-dark); }
 
+        /* CP Field Testing Photo Grid */
+        .cp-photo-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 18px;
+            margin: 20px 0;
+        }
+        .cp-photo-grid .figure-card {
+            padding: 0;
+            overflow: hidden;
+            border-radius: 12px;
+            background: #ffffff;
+        }
+        .cp-photo-grid img {
+            width: 100%;
+            height: auto;
+            margin: 0;
+            border-radius: 0;
+            display: block;
+        }
+
         /* ISAAP Side-by-Side 3D + GIF Panels, Media Grid, PDF Link & Code Block */
         .isaap-split {
             display: grid;
@@ -317,6 +338,7 @@
             .page-header { padding: 35px 20px; }
             .project-summary, .project-static { padding: 22px; }
             .project-body { padding: 18px 22px 24px 22px; }
+            .cp-photo-grid { grid-template-columns: 1fr; }
             .isaap-split { grid-template-columns: 1fr; }
             .isaap-stage { height: 260px; }
         }
@@ -353,6 +375,7 @@
                 
                 <p>
                     I worked with a public dataset of 87 participants, which included people with Alzheimer’s Disease, Frontotemporal Dementia, and healthy controls. I built a Python program to study how brainwaves slow down in dementia, how this slowing connects to standard memory test scores, and whether directional brainwaves can help distinguish between the subtypes.
+                </p>
                 <span class="toggle-hint">
                     <span class="label-closed">View further</span>
                     <span class="label-open">Hide details</span>
@@ -430,32 +453,6 @@
 
         <!-- PROJECT 2: Gamified Physical Therapy -->
         <details class="project-box" id="cp-card">
-            <style>
-                #cp-card .cp-photo-grid {
-                    display: grid;
-                    grid-template-columns: repeat(2, 1fr);
-                    gap: 18px;
-                    margin: 20px 0;
-                }
-                #cp-card .cp-photo-grid .figure-card {
-                    display: flex;
-                    flex-direction: column;
-                }
-                #cp-card .cp-photo-grid img {
-                    max-height: 420px;
-                    width: auto;
-                    max-width: 100%;
-                    margin: 0 auto 12px auto;
-                    object-fit: contain;
-                    border-radius: 8px;
-                }
-                @media (max-width: 768px) {
-                    #cp-card .cp-photo-grid {
-                        grid-template-columns: 1fr;
-                    }
-                }
-            </style>
-
             <summary class="project-summary">
                 <div class="project-header">
                     <h2>Play Therapy for Cerebral Palsy</h2>
@@ -472,8 +469,7 @@
                 </span>
             </summary>
 
-          
-
+            <div class="project-body">
                 <h3>Why Physiotherapy Matters in Cerebral Palsy</h3>
                 <p>
                     Cerebral Palsy affects muscle tone, control and movement so that even the simplest of hand tasks (holding a spoon, gripping a pencil, buttoning a shirt etc) are very difficult. Regular physio can help by loosening the tight muscles, building finger and palm strength and teaching the brain and hand to work together through repetition. The young brain is so adaptable that this type of regular practice takes advantage of neuroplasticity and helps the brain to build and strengthen new pathways for movement. The major problem with young children is getting them to want to do the exercises. Turning each squeeze into a goal on a screen makes it far less of a chore and far more of a game they want to play.
@@ -490,11 +486,9 @@
                 <div class="cp-photo-grid">
                     <div class="figure-card">
                         <img src="cp-setup.jpeg" alt="Child holding the yellow squeeze-sensor ball wired to the microcontroller and phone game on a physiotherapy mat">
-                        <p class="figure-caption"><strong>Full Setup in Action:</strong> Testing the yellow squeeze ball wired to the microcontroller box and phone game during a session at the physiotherapy lab.</p>
                     </div>
                     <div class="figure-card">
                         <img src="cp-gameplay.jpeg" alt="Close-up of the pressure sensor on the yellow ball triggering the Squeeze to Pump mobile game">
-                        <p class="figure-caption"><strong>Squeeze-to-Pump Gameplay:</strong> A closer look at the pressure sensor on the ball driving the live "Squeeze to Pump!" screen during guided hand exercises.</p>
                     </div>
                 </div>
 
