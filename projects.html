@@ -430,7 +430,33 @@
         </details>
 
         <!-- PROJECT 2: Gamified Physical Therapy -->
-        <details class="project-box">
+        <details class="project-box" id="cp-card">
+            <style>
+                #cp-card .cp-photo-grid {
+                    display: grid;
+                    grid-template-columns: repeat(2, 1fr);
+                    gap: 18px;
+                    margin: 20px 0;
+                }
+                #cp-card .cp-photo-grid .figure-card {
+                    display: flex;
+                    flex-direction: column;
+                }
+                #cp-card .cp-photo-grid img {
+                    max-height: 420px;
+                    width: auto;
+                    max-width: 100%;
+                    margin: 0 auto 12px auto;
+                    object-fit: contain;
+                    border-radius: 8px;
+                }
+                @media (max-width: 768px) {
+                    #cp-card .cp-photo-grid {
+                        grid-template-columns: 1fr;
+                    }
+                }
+            </style>
+
             <summary class="project-summary">
                 <div class="project-header">
                     <h2>Gamified Physical Therapy for Cerebral Palsy</h2>
@@ -443,20 +469,58 @@
                     <span class="tag">Healthcare Tech</span>
                 </div>
                 <p>
-                    Designed an interactive mobile game paired with a custom squeeze-sensor ball to turn repetitive hand, palm, and finger rehabilitation exercises into engaging gameplay for children with Cerebral Palsy.
+                    Kids with Cerebral Palsy often have to do the same hand and finger physiotherapy exercises over and over, which gets tiring and boring really fast. To make those sessions feel more like playtime, I built a soft squeeze-sensor ball paired with a mobile game that reacts live whenever a child grips the ball.
                 </p>
                 <span class="toggle-hint">
-                    <span class="label-closed">Read more</span>
+                    <span class="label-closed">Read more &amp; see clinic photos</span>
                     <span class="label-open">Hide details</span>
                     <span class="chevron">&#9662;</span>
                 </span>
             </summary>
 
             <div class="project-body">
+                <div class="stats-strip">
+                    <div class="stat-pill">
+                        <span class="stat-value">~7 Kids</span>
+                        <span class="stat-label">Tested with young children at a physiotherapy clinic in Hisar</span>
+                    </div>
+                    <div class="stat-pill">
+                        <span class="stat-value">Real-Time</span>
+                        <span class="stat-label">Pressure sensor turns every squeeze into instant game feedback</span>
+                    </div>
+                    <div class="stat-pill">
+                        <span class="stat-value">Hand Rehab</span>
+                        <span class="stat-label">Built for palm, finger, and grip-strength exercises</span>
+                    </div>
+                </div>
+
+                <h3>Why Physiotherapy Matters in Cerebral Palsy</h3>
+                <p>
+                    Cerebral Palsy affects muscle tone, control, and movement, which can make everyday hand tasks—like holding a spoon, gripping a pencil, or buttoning a shirt—a lot harder. Regular physiotherapy helps loosen stiff muscles, build finger and palm strength, and train the brain and hands to work together through steady repetition. The biggest challenge with young kids is keeping them motivated long enough to actually finish those reps. By turning each squeeze into a fun goal on screen, therapy feels less like a chore and more like a game they want to keep playing.
+                </p>
+
+                <h3>How It Works &amp; Field Testing</h3>
                 <ul>
-                    <li><strong>Hardware-App Integration:</strong> Built a pressure-sensitive ball that sends real-time squeeze input to a mobile game, rewarding consistent grip effort.</li>
-                    <li><strong>Field Testing:</strong> Successfully tested with around 7 young children at the Divyang Punarvas and Swasthya Kendra physiotherapy lab in Hisar.</li>
+                    <li><strong>Squeeze-Sensor Ball:</strong> Attached a thin pressure sensor to a soft yellow ball and wired it to a small microcontroller tucked safely inside a clear case, so even gentle squeezes get picked up right away.</li>
+                    <li><strong>Interactive Phone Game:</strong> Connected the setup to a bright, kid-friendly game (like "Squeeze to Pump!") where squeezing the ball pumps up a smiling character on screen and rewards steady grip effort.</li>
+                    <li><strong>Clinic Testing:</strong> Tried out the prototype with around 7 young children at the Divyang Punarvas and Swasthya Kendra physiotherapy lab in Hisar. Seeing them smile and stay focused on the screen while getting their hand reps in showed how much a simple game can help.</li>
                 </ul>
+
+                <h3>Field Testing Photos</h3>
+                <div class="cp-photo-grid">
+                    <div class="figure-card">
+                        <img src="cp-setup.jpeg" alt="Child holding the yellow squeeze-sensor ball wired to the microcontroller and phone game on a physiotherapy mat">
+                        <p class="figure-caption"><strong>Full Setup in Action:</strong> Testing the yellow squeeze ball wired to the microcontroller box and phone game during a session at the physiotherapy lab.</p>
+                    </div>
+                    <div class="figure-card">
+                        <img src="cp-gameplay.jpeg" alt="Close-up of the pressure sensor on the yellow ball triggering the Squeeze to Pump mobile game">
+                        <p class="figure-caption"><strong>Squeeze-to-Pump Gameplay:</strong> A closer look at the pressure sensor on the ball driving the live "Squeeze to Pump!" screen during guided hand exercises.</p>
+                    </div>
+                </div>
+
+                <p class="attribution">
+                    Field-tested with guidance from physiotherapists at Divyang Punarvas and Swasthya Kendra, Hisar. This is a student assistive-tech prototype, not a certified medical device.
+                </p>
             </div>
         </details>
 
