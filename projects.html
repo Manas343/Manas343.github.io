@@ -403,9 +403,9 @@
                     </div>
                 </div>
 
-                <h3>Key Features</h3>
+                <h3>Features</h3>
                 <ul>
-                    <li><strong>Processing:</strong> Used ICA and ASR for filtering, Common Average Reference, and fixed length epochs (4.0s).</li>
+                    <li><strong>Processing:</strong> Used preprocessed (500 Hz, 0.5–45 Hz bandpass, ASR, and ICA/ICLabel artifact removal by Miltiadous et al., 2023), then used Common Average Reference,fixed length epochs (4.0s)and 200 µV peak-to-peak rejection in MNE-Python (keeping participants with more than 9 clean epochs).</li>
                     <li><strong>Brainwave Frequency:</strong> Signal power across frequency bands (Delta, Theta, Alpha and Beta) using Welch PSD (Power Spectral Density).</li>
                     <li><strong>Traveling Waves:</strong> Used 2D FFT to find brainwaves along left (O1–P3–C3–F3–Fp1) and right (O2–P4–C4–F4–Fp2) electrodes in 2-second windows. Compared real wave strength (in dB) against all 120 jumbled orders of electrodes.</li>
                     <li><strong>Statistics</strong></li>
